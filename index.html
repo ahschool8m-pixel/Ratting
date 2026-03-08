@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Song Battle</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#121212;
+    color:white;
+    text-align:center;
+}
+
+h1{
+    margin-top:30px;
+}
+
+.container{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    margin-top:50px;
+}
+
+.song{
+    width:250px;
+    background:#1e1e1e;
+    border-radius:20px;
+    overflow:hidden;
+    cursor:pointer;
+    box-shadow:0 5px 20px rgba(0,0,0,0.5);
+    transition:0.3s;
+}
+
+.song:hover{
+    transform:scale(1.05);
+}
+
+.song img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.song p{
+    padding:15px;
+    font-size:22px;
+}
+
+#winner{
+    margin-top:40px;
+    font-size:28px;
+    color:#00ff99;
+}
+</style>
+
+</head>
+<body>
+
+<h1> who's more pretty 🥺 </h1>
+
+<div class="container">
+    <div class="song" onclick="vote(0)">
+        <img id="img1" src="song1.jpg">
+        <p id="song1"></p>
+    </div>
+
+    <div class="song" onclick="vote(1)">
+        <img id="img2" src="song2.jpg">
+        <p id="song2"></p>
+    </div>
+</div>
+
+<h2 id="winner"></h2>
+
+<script>
+let songs = [
+{name:"shivanshi", img:"song1.jpg"},
+{name:"Madison Beer", img:"song2.jpg"},
+{name:"sambhavi", img:"song3.jpg"},
+{name:"riya", img:"song4.jpg"},
+{name:"aditi", img:"song5.jpg"},
+{name:"vanshika", img:"song6.jpg"}
+];
+
+let current = 0;
+let winners = [];
+
+function loadSongs(){
+
+// if round finished
+if(current >= songs.length){
+
+    // if final winner
+    if(winners.length === 1){
+        document.getElementById("winner").innerText =
+        "🏆 Winner: " + winners[0].name;
+        return;
+    }
+
+    // start next round
+    songs = [...winners];   // IMPORTANT FIX
+    winners = [];
+    current = 0;
+}
+
+// if odd number of players
+if(current === songs.length - 1){
+    winners.push(songs[current]);
+    current++;
+    loadSongs();
+    return;
+}
+
+document.getElementById("song1").innerText = songs[current].name;
+document.getElementById("song2").innerText = songs[current+1].name;
+
+document.getElementById("img1").src = songs[current].img;
+document.getElementById("img2").src = songs[current+1].img;
+
+}
+
+function vote(choice){
+winners.push(songs[current + choice]);
+current += 2;
+loadSongs();
+}
+
+loadSongs();
+</script>
+
+</body>
+</html>
